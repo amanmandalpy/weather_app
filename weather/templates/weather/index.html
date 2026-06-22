@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Weather App</title>
+    <link rel="stylesheet" href="{% static 'weather/style.css' %}">
+</head>
+<body>
+    <main class="page">
+        <section class="weather-panel">
+            <div class="heading">
+                
+                <h1>Weather App</h1>
+                <p>Search a city and see the current weather.</p>
+            </div>
+
+            <form class="search-form" method="get">
+                <input
+                    type="text"
+                    name="city"
+                    value="{{ city }}"
+                    placeholder="Enter city name"
+                    aria-label="City name"
+                    required
+                >
+                <button type="submit">Search</button>
+            </form>
+
+            {% if error %}
+                <p class="message error">{{ error }}</p>
+            {% endif %}
+
+            {% if weather %}
+                <section class="result">
+                    <div>
+                        <p class="label">Location</p>
+                        <h2>{{ weather.city }}, {{ weather.country }}</h2>
+                    </div>
+
+                    <div class="temperature">
+                        {{ weather.temperature }}&deg;C
+                    </div>
+
+                    <div class="details">
+                        <div>
+                            <p class="label">Condition</p>
+                            <p>{{ weather.condition }}</p>
+                        </div>
+                        <div>
+                            <p class="label">Humidity</p>
+                            <p>{{ weather.humidity }}%</p>
+                        </div>
+                        <div>
+                            <p class="label">Wind</p>
+                            <p>{{ weather.wind_speed }} km/h</p>
+                        </div>
+                    </div>
+                </section>
+            {% else %}
+                <p class="message">Try searching for Mumbai, Delhi, London, or New York.</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
